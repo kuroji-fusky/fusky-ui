@@ -10,7 +10,7 @@ Because this is an internal component library, it's preferably extended as a Git
 git submodule add https://github.com/kuroji-fusky/fusky-ui.git shared/fusky-ui
 ```
 
-> [!WARN]
+> [!WARNING]
 >
 > If you have plans to use this library in your project. You can fork this repository and make changes at your leisure.
 >
