@@ -1,0 +1,61 @@
+@use "sass:meta";
+@use "styles/utils";
+
+@layer fusky-reset, fusky-base, fusky-utils, fusky-components;
+
+@include meta.load-css("styles/variables");
+@include utils.native-property("spacing", "<length>", true, 0.25rem);
+
+@layer fusky-reset {
+  @include meta.load-css("styles/reset");
+}
+@layer fusky-base {
+  @include meta.load-css("styles/base");
+}
+
+@layer fusky-components {
+  // special case for mixing flex and grid component classes
+  .fusky-stack,
+  .fusky-col,
+  .fusky-stack-inline,
+  .fusky-col-inline,
+  .fusky-grid {
+    --_fusky-ui-gap: var(--fusky-ui-gap, 0);
+    gap: var(--fusky-ui-gap-row, var(--_fusky-ui-gap))
+      var(--fusky-ui-gap-col, var(--_fusky-ui-gap));
+  }
+
+  @include meta.load-css("styles/stack");
+  @include utils.native-property(
+    "stack",
+    "row | column | row-reverse | column-reverse",
+    false,
+    row
+  );
+  @include utils.native-property(
+    "align-items",
+    "<custom-ident>",
+    false,
+    center
+  );
+  @include utils.native-property(
+    "justify-items",
+    "<custom-ident>",
+    false,
+    flex-start
+  );
+
+  @include meta.load-css("styles/grid");
+  @include utils.native-property(
+    "grid-flow",
+    "row | column | dense",
+    false,
+    column
+  );
+  @include utils.native-property("grid-cols");
+  @include utils.native-property("grid-row");
+}
+
+@include utils.native-property("gap", "<length>", true, 0px);
+@include utils.native-property("gap-row", "<length>", true, 0px);
+@include utils.native-property("gap-col", "<length>", true, 0px);

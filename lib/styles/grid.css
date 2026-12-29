@@ -1,0 +1,20 @@
+.fusky-grid {
+  display: grid;
+
+  grid-auto-flow: var(--fusky-ui-grid-flow);
+  grid-template-columns: var(--fusky-ui-grid-cols, unset);
+  grid-template-rows: var(--fusky-ui-grid-rows, unset);
+
+  > * {
+    grid-column: var(--fusky-ui-grid-span-col, unset);
+    grid-row: var(--fusky-ui-grid-span-row, unset);
+  }
+
+  > .grid-span-col-full {
+    --fusky-ui-grid-span-col: -1/1;
+  }
+
+  &.grid-flow-row {
+    --fusky-ui-grid-flow: row;
+  }
+}

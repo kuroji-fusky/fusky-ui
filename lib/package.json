@@ -1,0 +1,29 @@
+{
+  "name": "@kuroji-fusky/fusky-ui",
+  "author": "Kerby Keith Aquino <hello@kurojifusky.com>",
+  "version": "0.0.1",
+  "description": "An in-house component library for Fusky Labs products",
+  "type": "module",
+  "scripts": {
+    "watch:css": "sass --watch --no-source-map fusky-ui.scss fusky-ui.css",
+    "compile:css": "sass --no-source-map fusky-ui.scss fusky-ui.css"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.31.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.31.0",
+  "dependencies": {
+    "@lit-labs/ssr": "^4.1.0",
+    "@lit-labs/ssr-client": "^1.1.8",
+    "@lit-labs/ssr-dom-shim": "^1.6.0",
+    "@webcomponents/template-shadowroot": "^0.2.1",
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "sass-embedded": "^2.3.0"
+  }
+}

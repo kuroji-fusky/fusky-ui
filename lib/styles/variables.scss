@@ -1,0 +1,25 @@
+@use "utils";
+
+:root {
+  /* spacing */
+  $spacings: (
+    "xxs": 0.5,
+    "xs": 0.75,
+    "sm": 1,
+    "sm2": 1.25,
+    "sm3": 1.5,
+    "sm4": 1.75,
+    "md": 2,
+    "lg": 3,
+    "xl": 4,
+    "2xl": 5,
+    "3xl": 6,
+  );
+  @include utils.spacing-tokens($spacings);
+
+  /* viewport */
+  $viewports: (
+    desktop: 1280px,
+  );
+  @include utils.iterate-tokens("viewport", $viewports);
+}

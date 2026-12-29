@@ -1,0 +1,18 @@
+{
+  "name": "fusky-ui-monorepo",
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {},
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "typescript": "^7.1.2"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.31.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.31.0"
+}

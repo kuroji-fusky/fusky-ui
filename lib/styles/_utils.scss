@@ -1,0 +1,51 @@
+@use "sass:meta";
+
+$base-name: "fusky-ui";
+
+@mixin native-property(
+  $variable,
+  $syntax: "*",
+  $inherits: false,
+  $initial-value: null
+) {
+  @if $syntax != "*" and $initial-value == null {
+    @error "Syntax specified other than '*' must have an $initial-value.";
+  }
+
+  // Refactored due to Biome's limitation of nestting @property inside an @if block
+  @if $initial-value == null {
+    @property --#{$base-name}-#{$variable} {
+      syntax: $syntax;
+      inherits: $inherits;
+    }
+  } @else {
+    @property --#{$base-name}-#{$variable} {
+      syntax: $syntax;
+      inherits: $inherits;
+      initial-value: $initial-value;
+    }
+  }
+}
+
+@mixin variable-token($name, $val) {
+  --#{$base-name}-#{$name}: #{$val};
+}
+
+@mixin iterate-tokens($prefix, $scales) {
+  @if meta.type-of($scales) == "calculation" {
+    @include variable-token($prefix, $scales);
+  } @else {
+    @each $name, $val in $scales {
+      @include variable-token("#{$prefix}-#{$name}", $val);
+    }
+  }
+}
+
+@mixin spacing-tokens($scales) {
+  @each $name, $val in $scales {
+    @include iterate-tokens(
+      "spacing-#{$name}",
+      calc(var(--#{$base-name}-spacing) * #{$val})
+    );
+  }
+}

@@ -1,0 +1,45 @@
+.fusky-stack,
+.fusky-col {
+  display: flex;
+}
+
+.fusky-stack-inline,
+.fusky-col-inline {
+  display: inline-flex;
+}
+
+.fusky-stack,
+.fusky-stack-inline {
+  --fusky-ui-stack: column;
+  --fusky-ui-align-items: start;
+}
+
+.fusky-col,
+.fusky-col-inline {
+  --fusky-ui-stack: row;
+}
+
+.fusky-stack,
+.fusky-col,
+.fusky-stack-inline,
+.fusky-col-inline {
+  flex-direction: var(--fusky-ui-stack);
+  align-items: var(--fusky-ui-align-items);
+  justify-content: var(--fusky-ui-justify-items);
+
+  > .expand {
+    flex: 1 1 0%;
+  }
+
+  > .no-shrink {
+    flex-shrink: 0;
+  }
+
+  &.fusky-align-end {
+    --fusky-ui-align-items: end;
+  }
+
+  &.fusky-justify-center {
+    --fusky-ui-align-items: center;
+  }
+}
