@@ -5,8 +5,8 @@
   "description": "An in-house component library for Fusky Labs products",
   "type": "module",
   "scripts": {
-    "watch:css": "sass --watch --no-source-map fusky-ui.scss fusky-ui.css",
-    "compile:css": "sass --no-source-map fusky-ui.scss fusky-ui.css"
+    "watch:css": "sass --watch --no-source-map fusky-ui.scss fusky-ui_output.css",
+    "compile:css": "sass --no-source-map fusky-ui.scss fusky-ui_output.css"
   },
   "devEngines": {
     "packageManager": {

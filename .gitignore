@@ -1,1 +1,4 @@
 node_modules/
+
+# ignore test file
+lib/src/fusky-ui_output.css
